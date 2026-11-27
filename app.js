@@ -369,7 +369,7 @@ function renderMentionChips() {
 function insertMention(id) {
   const input = $('#msgInput');
   const label = id === 'all' ? '@all' : '@' + persona(id).name;
-  const pos = input.selectionStart ?? input.value.length;
+  const pos = (input.selectionStart === null || input.selectionStart === undefined) ? input.value.length : input.selectionStart;
   const before = input.value.slice(0, pos);
   const after = input.value.slice(pos);
   const glue = before && !/\s$/.test(before) ? ' ' : '';

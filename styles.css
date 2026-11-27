@@ -107,7 +107,8 @@ button{cursor:pointer;border:0;background:none}
 }
 
 /* ---------- scroll area ---------- */
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 24px;-webkit-overflow-scrolling:touch}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 14px 0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.panel{padding-bottom:24px}
 .panel[data-panel="room"]{display:flex;flex-direction:column;min-height:100%;padding:0}
 .panel{animation:fadeUp .22s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
