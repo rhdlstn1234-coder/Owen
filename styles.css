@@ -156,6 +156,7 @@ h3{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:-.2px}
 /* map */
 .map-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:8px;box-shadow:var(--shadow-m)}
 .map-clay{position:relative;border-radius:15px;overflow:hidden;background:#F3E6D2}
+.map-clay picture{display:block}
 .map-clay img{display:block;width:100%;height:auto}
 .room-badge{
   position:absolute;transform:translate(-50%,-50%);
