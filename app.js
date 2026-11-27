@@ -624,12 +624,20 @@ async function callGemini(secId, text) {
   const hist = apiHistory();
   const contents = hist.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
   contents.push({ role: 'user', parts: [{ text }] });
+  // Gemini는 user/model 교대를 요구한다: 연속 같은 역할은 합치고, 맨 앞 model은 버린다
+  const merged = [];
+  for (const c of contents) {
+    const last = merged[merged.length - 1];
+    if (last && last.role === c.role) last.parts[0].text += '\n\n' + c.parts[0].text;
+    else merged.push(c);
+  }
+  while (merged.length && merged[0].role === 'model') merged.shift();
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: systemPromptFor(secId) }] },
-      contents,
+      contents: merged,
       generationConfig: { temperature: 0.8, maxOutputTokens: 500 }
     })
   });
