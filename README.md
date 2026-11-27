@@ -22,4 +22,4 @@
 
 ## 배포
 
-GitHub Pages (`main` 브랜치 루트): https://rhdlstn1234-coder.github.io/owen-office/
+GitHub Pages (`main` 브랜치 루트): https://rhdlstn1234-coder.github.io/Owen/
