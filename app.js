@@ -726,12 +726,14 @@ async function sendMessage() {
       if (!createdTaskId && state.sender === 'user' && isRequest(text)) {
         const title = cleanTitle(text);
         if (title) {
-          const task = { id: uid(), title, sec: secId, status: '대기', ts: now(), fromChat: true };
+          const ownerTopic = classify(text);
+          const owner = (secId === 'tickle' && DELEGATE[ownerTopic.key]) ? DELEGATE[ownerTopic.key] : secId;
+          const task = { id: uid(), title, sec: owner, status: '대기', ts: now(), fromChat: true };
           state.tasks.unshift(task);
           save.tasks();
           createdTaskId = task.id;
           await sleep(180);
-          addSys(room, `📋 작업실에 카드가 추가됐어요 · ${persona(secId).emoji} ${persona(secId).name}`, task.id);
+          addSys(room, `📋 작업실에 카드가 추가됐어요 · ${persona(owner).emoji} ${persona(owner).name}`, task.id);
           toast('📋 작업실에 카드가 추가됐어요');
         }
       }
@@ -841,7 +843,7 @@ function renderStaff() {
     const card = hh('div', { class: 'staff' });
     card.append(hh('div', { class: 'staff-head' },
       hh('div', { class: 'staff-avatar', text: p.emoji, style: `background:${p.bg}` }),
-      hh('div', { class: 'staff-id' }, hh('b', { text: `${p.name}${id === 'tickle' ? ' · 대장비서' : ''}` }), hh('span', { text: p.role })),
+      hh('div', { class: 'staff-id' }, hh('b', { text: p.name }), hh('span', { text: id === 'tickle' ? `${p.role} · 지휘 총괄` : p.role })),
       hh('button', { class: 'staff-edit', type: 'button', onclick: () => toggleStaffEdit(id) }, editing ? '닫기' : '수정')
     ));
     card.append(hh('div', { class: 'staff-stats' },
