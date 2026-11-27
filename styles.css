@@ -195,7 +195,7 @@ h3{margin:0 0 8px;font-size:14px;font-weight:800;letter-spacing:-.2px}
 .basic-room:active{transform:scale(.985)}
 .basic-room:hover{box-shadow:0 6px 16px rgba(90,60,30,.12)}
 .barea-cmd{grid-area:cmd;background:linear-gradient(135deg,#FFF8EC,#FCEBD3)}
-.barea-meet{grid-area:meet;display:flex;flex-direction:column;justify-content:center}
+.barea-meet{grid-area:meet}
 .barea-desk{grid-area:desk}
 .barea-lounge{grid-area:lounge}
 .basic-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
